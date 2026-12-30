@@ -493,6 +493,12 @@ video.preview.on { opacity: 1; }
   .links { gap: 1.2rem; }
   .places { font-size: .88rem; gap: .4rem .8rem; }
 }
+/* Bigger film roll on phones only (upright or sideways). Desktop and tablets keep the size above. */
+@media (max-width: 560px), (pointer: coarse) and (max-height: 500px) {
+  .film-reel { padding-block: 38px; }
+  .film-reel::before, .film-reel::after { height: 14px; }
+  .film-item { width: 176px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
