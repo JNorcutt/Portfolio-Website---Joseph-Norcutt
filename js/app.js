@@ -792,10 +792,6 @@
       html: `
         <section class="section wrap">
           <div class="about">
-            <div class="portrait ph-box reveal" style="${phStyle("portrait")}">
-              <span class="ph-label">Portrait placeholder<small>4:5</small></span>
-              <img alt="Portrait of ${esc(S.name)}" data-srcs="${esc([S.portrait, ...EXTS.map((e) => `media/about/portrait.${e}`)].join("|"))}">
-            </div>
             <div class="about-text reveal">
               <h1>${fmt(S.aboutTitle)}</h1>
               <p class="lead">${esc(S.aboutLead)}</p>

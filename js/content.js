@@ -79,7 +79,6 @@ window.SITE = {
     "I'm currently studying marketing at the University of Tampa, with a minor in film.",
     "A lot of my work is on here or on my Instagram."
   ],
-  portrait: "media/about/portrait.jpg",       // drop portrait.jpg into media/about/
 
   /* ---------- Contact page headline (the contact details are in "contact" at the top) ---------- */
   bookTitle: "Need filming?\nNeed editing?\nNeed both?\nWant to collaborate?",   // \n starts a new line
