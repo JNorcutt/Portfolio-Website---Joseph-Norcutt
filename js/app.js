@@ -484,7 +484,7 @@
       .fromTo(grainEl, { opacity: 0.5 }, { opacity: 0, duration: 1.1, ease: "power1.in" }, 0);
   }
 
-  // The welcome (about 2 seconds, once per visit): a camera viewfinder with a running timecode finds your name.
+  // The welcome (about 2 seconds, once per visit): a camera viewfinder finds your name.
   // The title starts out of focus, the frame "hunts", the focus locks, and then a ripple of topography lines
   // opens the page. Any click, scroll or key skips it.
   function runWelcome(onDone) {
@@ -497,12 +497,10 @@
     const wBrand = wEl.querySelector(".w-brand");
     const frame = wEl.querySelector(".w-frame");
     const corners = frame.querySelectorAll(".c");
-    const tcEl = document.getElementById("wTc");
 
     wName.innerHTML = `<span aria-hidden="true">${letters(S.name)}</span>`;
     document.getElementById("wBrandText").textContent = S.brandTitle || "";
     showBrandLogo("wLogo", "wBrandText");
-    tcEl.textContent = "00:00:00:00";
     wEl.hidden = false;
 
     const inner = wName.firstElementChild;
@@ -540,12 +538,9 @@
     // where the name lands: the menu's name (or its badge on small screens)
     const target = () => { const t = nav.querySelector(".bn"); return t && t.offsetParent !== null ? t : nav.querySelector(".brand b"); };
     const center = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-    const tc = { f: 0 }; // timecode at 24 frames a second
-    const fmtTc = (f) => `00:00:${String(Math.floor(f / 24)).padStart(2, "0")}:${String(Math.floor(f) % 24).padStart(2, "0")}`;
 
     tl = G.timeline({ defaults: { ease: "power3.out" }, onComplete: finish });
     tl.from(frame, { autoAlpha: 0, scale: 0.94, duration: 0.35 }, 0)
-      .to(tc, { f: 28, duration: 1.0, ease: "none", onUpdate: () => { tcEl.textContent = fmtTc(tc.f); } }, 0)
       .to(card, { autoAlpha: 0.9, duration: 0.35, ease: "power1.out" }, 0.1)
       // the camera hunts for focus: the frame breathes in and out
       .to(frame, { scale: 1.025, duration: 0.28, ease: "sine.inOut" }, 0.3)

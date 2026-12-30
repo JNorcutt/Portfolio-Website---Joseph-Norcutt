@@ -262,14 +262,13 @@ body.welcoming .after-hero { opacity: 0; }
 .w-brand { display: flex; justify-content: center; min-height: 20px; margin-top: -.5rem; color: var(--amber); font-size: .9rem; font-weight: 500; letter-spacing: .1em; text-shadow: 0 0 12px rgba(217, 163, 91, .5); }
 .w-brand img { height: 20px; width: auto; max-width: 160px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(217, 163, 91, .5)); }
 .w-brand [hidden] { display: none; }
-/* viewfinder frame with a running timecode */
+/* viewfinder frame */
 .w-frame { position: absolute; left: 50%; top: 50%; width: min(90vw, 1040px); height: min(64svh, 560px); transform: translate(-50%, -50%); }
 .w-frame .c { position: absolute; width: 26px; height: 26px; border: 0 solid var(--amber); }
 .w-frame .tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
 .w-frame .tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
 .w-frame .bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
 .w-frame .br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
-.w-tc { position: absolute; top: -1.9rem; left: 2px; color: var(--amber); font: 300 .9rem var(--font-mono-ish); letter-spacing: .14em; font-variant-numeric: tabular-nums; }
 
 /* ---------- Film grain + shutter wipe ---------- */
 .shutter { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; }
