@@ -1,0 +1,30 @@
+/* Written by Add videos.bat. Each line is one video piece. Edit category, client, year, role or summary here;
+   your edits are kept when the script runs again. */
+window.LIBRARY = [
+  {"slug":"tampa-swim-meet","title":"Tampa Swim Meet","category":"Sports","client":"UTampa Swimming","year":2026,"role":"","aspect":"auto","type":"video","spotlight":1,"summary":""},
+  {"slug":"b-w-basketball","title":"B\u0026W Basketball","category":"Sports","client":"East Grand Rapids Basketball","year":2026,"role":"","aspect":"auto","type":"video","spotlight":5,"summary":""},
+  {"slug":"intrasquad-recap","title":"Intrasquad Recap","category":"Sports","client":"UTampa Swimming","year":2026,"role":"","aspect":"auto","type":"video","spotlight":2,"credit":"Posted by NCAA","summary":""},
+  {"slug":"baseball-cinematic-game-day","title":"Baseball Cinematic Game Day","category":"Sports","client":"East Grand Rapids Baseball","year":2026,"role":"","aspect":"auto","type":"video","spotlight":8,"summary":""},
+  {"slug":"pioneers-player-feature","title":"EGR Hockey Season Recap","category":"Sports","client":"East Grand Rapids Hockey","year":2026,"role":"","aspect":"auto","type":"video","spotlight":4,"summary":""},
+  {"slug":"football-parking-lot-hype","title":"Gameday Football","category":"Sports","client":"East Grand Rapids Football","year":2026,"role":"","aspect":"auto","type":"video","spotlight":6,"summary":""},
+  {"slug":"national-treasures-baseball","title":"National Treasures Baseball","category":"Sports","client":"East Grand Rapids Baseball","year":2026,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"football-is-back","title":"Football Is Back","category":"Sports","client":"East Grand Rapids Football","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"winter-night-snowfall","title":"Winter Night Snowfall","category":"Other Projects","client":"","year":2026,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"women-s-basketball","title":"Women\u0027s Basketball","category":"Sports","client":"UTampa Women\u0027s Basketball","year":2026,"role":"","aspect":"4:3","type":"video","spotlight":false,"summary":""},
+  {"slug":"fishing-trip","title":"Fishing Trip","category":"Sports","client":"","year":2026,"role":"","aspect":"16:9","type":"video","spotlight":false,"summary":""},
+  {"slug":"vball-cine","title":"Vball Cine","category":"Sports","client":"UTampa Volleyball","year":2026,"role":"","aspect":"4:3","type":"video","spotlight":7,"summary":""},
+  {"slug":"goals-from-1024-edit","title":"Goals From 1024 Edit","category":"Sports","client":"","year":2026,"role":"","aspect":"4:3","type":"video","spotlight":false,"summary":""},
+  {"slug":"football-sideline-in-black-and-white","title":"B\u0026W Football","category":"Sports","client":"East Grand Rapids Football","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"forest-hills-eastern-basketball-highlights","title":"Buzzer Beater Edit","category":"Sports","client":"East Grand Rapids Basketball","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"basketball-player-portrait","title":"EGR BBALL Season Start","category":"Sports","client":"East Grand Rapids Basketball","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"remy-boys-coach-feature","title":"EGR Baseball Edit","category":"Sports","client":"East Grand Rapids Baseball","year":2026,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"black-and-white-performance","title":"Black and White Performance","category":"Other Projects","client":"","year":2026,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"jack-of-blades-landscaping-promo","title":"Jack of Blades Landscaping Promo","category":"Business","client":"Jack of Blades","year":2026,"role":"","aspect":"auto","type":"video","spotlight":9,"summary":""},
+  {"slug":"auto-detailing-gold-and-silver-promo","title":"Auto Detailing Gold and Silver Promo","category":"Business","client":"Otterwash","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"auto-detailing-hand-wash","title":"Auto Detailing Hand Wash","category":"Business","client":"Otterwash","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"auto-detailing-interior-reel","title":"Auto Detailing Interior Reel","category":"Business","client":"Otterwash","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"auto-detailing-interior-close-ups","title":"Otterwash IG Reel","category":"Business","client":"Otterwash","year":2026,"role":"","aspect":"auto","type":"video","spotlight":3,"summary":""},
+  {"slug":"ibl-basketball-gym-reel","title":"IBL Basketball Gym Reel","category":"Sports","client":"IBL","year":2026,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"basketball-game-night-mix","title":"Solo Bball Mixtape","category":"Sports","client":"Individual client","year":2026,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""},
+  {"slug":"auto-detailing-interior-scrub","title":"Auto Detailing Interior Scrub","category":"Business","client":"Otterwash","year":2025,"role":"","aspect":"auto","type":"video","spotlight":false,"summary":""}
+];
