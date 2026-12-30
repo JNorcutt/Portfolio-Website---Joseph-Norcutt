@@ -75,7 +75,7 @@ window.SITE = {
   aboutTitle: "Hi, I'm Joseph.",
   aboutLead: "A videographer and editor based in Tampa, Florida, and Grand Rapids, Michigan.",
   aboutBody: [
-    "I create video content for University of Tampa athletics, including a swimming feature posted by the NCAA. My freelance work includes game highlights, tournament coverage and promotional videos for small businesses. I've also shot two lacrosse tournaments, one with CJ Media and one with 4Leaf Lacrosse. I also offer photography and graphic design.",
+    "I create video content for University of Tampa athletics, including a swimming feature posted by the NCAA. My freelance work includes game highlights, tournament coverage and promotional videos for small businesses. I also offer photography and graphic design.",
     "I'm currently studying marketing at the University of Tampa, with a minor in film.",
     "A lot of my work is on here or on my Instagram."
   ],

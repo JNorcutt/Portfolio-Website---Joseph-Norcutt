@@ -64,6 +64,12 @@
     return "";
   }
 
+  function fitPlayer(p, w, h) {
+    if (!(w > 0 && h > 0)) return;
+    p.style.setProperty("--ar", `${w}/${h}`);
+    p.style.setProperty("--arn", (w / h).toFixed(4));
+  }
+
   /* ---------- images: try several file names, fall back to the placeholder ---------- */
   function hydrateImgs(root) {
     root.querySelectorAll(".tf").forEach((t) => (frameWatch ? frameWatch.observe(t) : drawFrame(t))); // the topo borders
@@ -72,7 +78,7 @@
       // on a project page, the player takes the video's real shape (horizontal, vertical or square)
       v.addEventListener("loadedmetadata", () => {
         const p = v.closest(".player");
-        if (p && v.videoWidth) { p.style.setProperty("--ar", `${v.videoWidth}/${v.videoHeight}`); p.style.setProperty("--arn", (v.videoWidth / v.videoHeight).toFixed(4)); }
+        if (p) fitPlayer(p, v.videoWidth, v.videoHeight);
       }, { once: true });
     });
     root.querySelectorAll("img[data-srcs]").forEach((img) => {
@@ -82,6 +88,7 @@
       img.addEventListener("load", () => {
         if (box) {
           box.classList.add("ok");
+          if (box.classList.contains("player")) fitPlayer(box, img.naturalWidth, img.naturalHeight);
           if (img.dataset.natural) box.style.aspectRatio = `${img.naturalWidth}/${img.naturalHeight}`;
         }
       });
@@ -90,7 +97,9 @@
         if (k < srcs.length) { img.src = srcs[k]; return; }
         if (img.dataset.still) { // no thumbnail picture: show the video's first frame instead
           img.insertAdjacentHTML("beforebegin", stillHtml({ slug: img.dataset.still }));
-          img.previousElementSibling.addEventListener("loadeddata", () => { if (box) box.classList.add("ok"); }, { once: true });
+          const still = img.previousElementSibling;
+          still.addEventListener("loadeddata", () => { if (box) box.classList.add("ok"); }, { once: true });
+          still.addEventListener("loadedmetadata", () => { if (box && box.classList.contains("player")) fitPlayer(box, still.videoWidth, still.videoHeight); }, { once: true });
         }
         img.remove();
       });
@@ -707,8 +716,7 @@
     }
     return `<div class="player ph-box" id="player" style="${style};${phStyle(i.slug)}">
       <span class="ph-label">Video placeholder<small>${esc(i.aspect)}</small></span>
-      ${i.auto ? stillHtml(i) : ""}
-      <img alt="" data-srcs="${esc(thumbSrcs(i).join("|"))}">
+      <img alt="" data-srcs="${esc(thumbSrcs(i).join("|"))}"${i.auto ? ` data-still="${esc(i.slug)}"` : ""}>
       <button class="bigplay" id="bigplay" aria-label="Play ${esc(i.title)}"></button>
     </div>`;
   }
@@ -759,7 +767,12 @@
           const box = document.getElementById("player");
           const v = document.createElement("video");
           v.controls = true; v.autoplay = true; v.playsInline = true;
+          const src = i.video || mediaPath(i.slug, "video.mp4");
+          let retried = false;
+          v.addEventListener("loadedmetadata", () => fitPlayer(box, v.videoWidth, v.videoHeight));
           v.addEventListener("error", () => {
+            // a bad copy saved by the browser can fail once: ask again under a fresh address
+            if (!retried) { retried = true; v.src = `${src}${src.includes("?") ? "&" : "?"}retry=${Date.now()}`; v.play().catch(() => {}); return; }
             const m = document.createElement("div");
             m.className = "noclip";
             m.innerHTML = "<p><b>This video didn't load.</b><br>Try refreshing the page.</p>";
@@ -767,7 +780,7 @@
             box.appendChild(m);
             v.remove();
           });
-          v.src = i.video || mediaPath(i.slug, "video.mp4");
+          v.src = src;
           box.appendChild(v);
           big.remove();
         });
